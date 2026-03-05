@@ -1,11 +1,20 @@
-from alphabeta import AlphaBeta
-from game import Game
-from minimax import Minimax
+from game.game import *
+from game.search import *
 
-game = Game(size=3)
+game = DummyGame(initial_state='A',player='Max')
+search = Minimax(game=game)
 
-#search = Minimax(game=game)
+state = game.initial_state
+print(state)
+first_move = search.next_moves(state)
+print(first_move)
 
-search = AlphaBeta(game=game)
+# new state
+state = game.result(state, first_move)
+print(state)
+game.player = 'MIN'
+second_move = search.next_moves(state)
+print(second_move)
 
-print(search.run())
+final_state = game.result(state, second_move)
+print(final_state)
